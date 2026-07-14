@@ -1,0 +1,203 @@
+.superellipse {
+  mask-image: paint(smooth-corners);
+  -webkit-mask-image: paint(smooth-corners);
+  --smooth-corners: 0.5;
+}
+
+.superellipse {
+  --mask: url("data:image/svg+xml,...");
+  -webkit-mask: var(--mask);
+  mask: var(--mask);
+}
+
+
+.stage {
+  --ink: #f9fbff;
+  --muted-ink: rgba(249, 251, 255, 0.82);
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 5vw, 4rem);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 30% 18%, rgba(190, 223, 255, 0.18), transparent 25%),
+    radial-gradient(circle at 76% 38%, rgba(76, 156, 255, 0.22), transparent 22%),
+    linear-gradient(115deg, #03050a 0%, #081324 46%, #05070b 100%);
+  overflow: hidden;
+}
+
+.preview {
+  position: relative;
+  width: min(92vw, 58rem);
+  aspect-ratio: 3.56 / 1;
+  min-height: 13rem;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(2, 6, 13, 0.9), rgba(7, 18, 33, 0.7) 48%, rgba(2, 4, 8, 0.92)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(45, 108, 168, 0.28) 0 0.34rem,
+      rgba(5, 10, 19, 0.68) 0.34rem 0.72rem
+    );
+  box-shadow:
+    0 2.5rem 6rem rgba(0, 0, 0, 0.42),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.2), transparent 23%, transparent 72%, rgba(0, 0, 0, 0.42)),
+    radial-gradient(ellipse at 50% 60%, transparent 0 38%, rgba(0, 0, 0, 0.28) 76%);
+  pointer-events: none;
+}
+
+.preview__portrait {
+  position: absolute;
+  inset: -16% 19% -34% 19%;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 55% 8%, rgba(236, 230, 216, 0.48), transparent 9%),
+    radial-gradient(ellipse at 51% 42%, rgba(151, 139, 118, 0.72), transparent 25%),
+    linear-gradient(99deg, transparent 0 30%, rgba(109, 98, 82, 0.9) 38%, rgba(201, 192, 169, 0.62) 49%, rgba(62, 55, 51, 0.92) 61%, transparent 72%);
+  clip-path: polygon(31% 0, 66% 0, 84% 100%, 16% 100%);
+  opacity: 0.66;
+  filter: saturate(0.8);
+}
+
+.brand-mark {
+  position: absolute;
+  z-index: 2;
+  left: 15%;
+  top: 50%;
+  width: clamp(2.4rem, 6.5vw, 4rem);
+  translate: 0 -50%;
+  color: rgba(255, 255, 255, 0.92);
+  filter:
+    drop-shadow(0 0 0.5rem rgba(255, 255, 255, 0.22))
+    drop-shadow(0 0.55rem 0.7rem rgba(0, 0, 0, 0.42));
+}
+
+.brand-mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.liquid-card {
+  position: absolute;
+  z-index: 3;
+  left: 34%;
+  top: 50%;
+  width: 56%;
+  min-width: 0;
+  translate: 0 -50%;
+  border-radius: 2rem;
+  corner-shape: superellipse(4.8);
+  filter:
+    drop-shadow(0 1rem 1.7rem rgba(0, 0, 0, 0.52))
+    drop-shadow(0 0 1rem rgba(255, 255, 255, 0.18));
+  isolation: isolate;
+}
+
+.liquid-card::before,
+.liquid-card::after,
+.liquid-card__surface {
+  -webkit-mask: var(--glass-mask) center / 100% 100% no-repeat;
+  mask: var(--glass-mask) center / 100% 100% no-repeat;
+}
+
+.liquid-card::before,
+.liquid-card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.liquid-card::before {
+  inset: -1px;
+  z-index: 0;
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.12) 42%, rgba(255, 255, 255, 0.46)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(20, 28, 40, 0.16));
+}
+
+.liquid-card::after {
+  inset: 1px;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.54), transparent 27%),
+    radial-gradient(ellipse at 18% 17%, rgba(255, 255, 255, 0.52), transparent 31%),
+    linear-gradient(105deg, transparent 8%, rgba(255, 255, 255, 0.34) 36%, transparent 57%);
+  box-shadow:
+    inset 0 0.08rem 0.2rem rgba(255, 255, 255, 0.84),
+    inset 0 -0.22rem 0.36rem rgba(0, 0, 0, 0.36),
+    inset 0.24rem 0 0.32rem rgba(255, 255, 255, 0.3),
+    inset -0.18rem 0 0.38rem rgba(0, 0, 0, 0.24);
+  mix-blend-mode: screen;
+}
+
+.liquid-card__surface {
+  position: relative;
+  z-index: 1;
+  min-height: clamp(3.25rem, 9.4vw, 5.65rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(0.7rem, 1.85vw, 1.15rem) clamp(1.25rem, 3vw, 2.2rem);
+  overflow: hidden;
+  border-radius: inherit;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.07) 39%, rgba(255, 255, 255, 0.17)),
+    rgba(220, 236, 255, 0.09);
+  -webkit-backdrop-filter: blur(1.35rem) saturate(1.9) contrast(1.08) brightness(1.12);
+  backdrop-filter: blur(1.35rem) saturate(1.9) contrast(1.08) brightness(1.12);
+}
+
+h1,
+p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  letter-spacing: 0;
+  text-shadow: 0 0.08rem 0.34rem rgba(0, 0, 0, 0.72);
+}
+
+h1 {
+  color: var(--ink);
+  font-size: clamp(1.05rem, 2.95vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+p {
+  margin-top: 0.18rem;
+  color: var(--muted-ink);
+  font-size: clamp(0.66rem, 1.55vw, 0.94rem);
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+@media (max-width: 640px) {
+  .preview {
+    width: min(96vw, 28rem);
+    min-height: 9.4rem;
+  }
+
+  .brand-mark {
+    left: 15%;
+  }
+
+  .liquid-card {
+    left: 34%;
+    width: 56%;
+  }
+}
