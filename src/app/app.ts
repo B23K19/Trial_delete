@@ -1,5 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 
+interface TeachingService {
+  readonly lead: string;
+  readonly subject: string;
+}
+
+interface LameCurveConfig {
+  readonly width: number;
+  readonly height: number;
+  readonly exponent: number;
+  readonly samples: number;
+  readonly padding: number;
+}
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
@@ -7,44 +20,37 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  protected readonly profile = signal({
-    name: 'Aravind Srinivas',
-    role: 'Cofounder & CEO @ Perplexity',
-  });
-  protected readonly superellipse = signal({
-    width: 320,
-    height: 92,
-    exponent: 4.8,
-    samples: 96,
+  protected readonly services = signal<readonly TeachingService[]>([
+    { lead: 'We teach', subject: 'Mathematics' },
+    { lead: 'We teach', subject: 'Physics' },
+  ]);
+
+  protected readonly lameCurve = signal<LameCurveConfig>({
+    width: 520,
+    height: 320,
+    exponent: 3.4,
+    samples: 192,
+    padding: 18,
   });
 
-  protected readonly profileName = computed(() => this.profile().name);
-  protected readonly glassMask = computed(() => this.createSuperellipseMask(this.superellipse()));
+  protected readonly lameCurvePath = computed(() => this.createLameCurvePath(this.lameCurve()));
 
-  private createSuperellipseMask(config: {
-    width: number;
-    height: number;
-    exponent: number;
-    samples: number;
-  }): string {
-    const { width, height, exponent, samples } = config;
-    const a = width / 2;
-    const b = height / 2;
-    const centerX = a;
-    const centerY = b;
+  private createLameCurvePath(config: LameCurveConfig): string {
+    const { width, height, exponent, samples, padding } = config;
+    const radiusX = width / 2 - padding;
+    const radiusY = height / 2 - padding;
+    const centerX = width / 2;
+    const centerY = height / 2;
 
     const points = Array.from({ length: samples }, (_, index) => {
       const theta = (index / samples) * Math.PI * 2;
-      const x = centerX + a * this.signedPower(Math.cos(theta), 2 / exponent);
-      const y = centerY + b * this.signedPower(Math.sin(theta), 2 / exponent);
+      const x = centerX + radiusX * this.signedPower(Math.cos(theta), 2 / exponent);
+      const y = centerY + radiusY * this.signedPower(Math.sin(theta), 2 / exponent);
 
       return `${x.toFixed(2)} ${y.toFixed(2)}`;
     });
-    const [start, ...rest] = points;
-    const path = `M${start}L${rest.join('L')}Z`;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none"><path fill="white" d="${path}"/></svg>`;
 
-    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    return `M${points[0]}L${points.slice(1).join('L')}Z`;
   }
 
   private signedPower(value: number, power: number): number {

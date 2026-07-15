@@ -1,33 +1,51 @@
-<main class="stage" aria-labelledby="profile-name">
-  <section class="preview" aria-label="Supereclipse liquid glass profile badge">
-    <div class="preview__portrait" aria-hidden="true"></div>
+<main class="landing" aria-labelledby="brand-title">
+  <section class="cosmos" aria-label="Supereclipse services">
+    <div class="starfield" aria-hidden="true"></div>
+    <div class="milky-way" aria-hidden="true"></div>
+    <div class="orbit-grid" aria-hidden="true"></div>
 
-    <div class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 64 64" focusable="false">
-        <path d="M16 10v44l16-12 16 12V10L32 22 16 10Z" />
-        <path d="M32 22v20" />
-        <path d="M16 28h-6l12 9" />
-        <path d="M48 28h6l-12 9" />
+    <div class="earth" aria-hidden="true"></div>
+    <div class="rocket-trail" aria-hidden="true"></div>
+    <div class="rocket" aria-hidden="true">
+      <svg viewBox="0 0 96 148" focusable="false">
+        <path class="rocket__flame" d="M38 112c5 22 10 29 10 29s6-7 11-29H38Z" />
+        <path class="rocket__left-fin" d="M30 92 8 124l31-12Z" />
+        <path class="rocket__right-fin" d="M66 92 88 124l-31-12Z" />
+        <path class="rocket__body" d="M48 4c25 24 30 71 15 111H33C18 75 23 28 48 4Z" />
+        <path class="rocket__window" d="M48 35a13 13 0 1 1 0 26 13 13 0 0 1 0-26Z" />
+        <path class="rocket__shine" d="M39 17c-11 25-10 59 0 90" />
       </svg>
     </div>
 
-    <article class="liquid-card"
-             [style.--glass-mask]="glassMask()"
-             aria-labelledby="profile-name">
-      <div class="liquid-card__surface">
-        <h1 id="profile-name">{{ profileName() }}</h1>
-        <p>{{ profile().role }}</p>
+    <section class="service-zone" aria-labelledby="services-heading">
+      <h1 id="brand-title">Supereclipse</h1>
+
+      <div class="curve-stage">
+        <svg
+          class="lame-curve"
+          viewBox="0 0 520 320"
+          role="img"
+          aria-labelledby="lame-title lame-desc"
+        >
+          <title id="lame-title">Lame curve</title>
+          <desc id="lame-desc">
+            A glowing superellipse curve frames the Supereclipse mathematics and physics
+            services.
+          </desc>
+          <path class="lame-curve__aura" [attr.d]="lameCurvePath()" />
+          <path class="lame-curve__line" [attr.d]="lameCurvePath()" />
+        </svg>
+
+        <h2 id="services-heading" class="sr-only">Services</h2>
+        <ul class="services" aria-labelledby="services-heading">
+          @for (service of services(); track service.subject) {
+            <li>
+              <span>{{ service.lead }}</span>
+              <strong>{{ service.subject }}</strong>
+            </li>
+          }
+        </ul>
       </div>
-    </article>
+    </section>
   </section>
-  <div class="py-4">
-    <div class="corner-shape-[superellipse(5)] bg-blue-500 p-6">
-      Premium squircle card
-    </div>
-  </div>
-  <div class="superellipse bg-gradient-to-r from-indigo-500 to-purple-500 p-6">
-    Liquid glass card
-  </div>
-
-
 </main>
